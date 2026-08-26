@@ -87,4 +87,3 @@ Für Anonymität ist Tor Browser die passende Wahl. Aether versteckt weder die I
 ## Lizenz
 
 Die kombinierte Aether-Distribution steht unter `GPL-3.0-only`. Für die eigenständig von Aether verfassten Bestandteile bleibt zusätzlich die MIT-Freigabe erhalten. Details stehen in der [Lizenzdatei](./Browser/LICENSE).
-
