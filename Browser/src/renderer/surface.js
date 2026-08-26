@@ -18,7 +18,7 @@
   const surfaceRoot = document.getElementById("surface-root");
   const statusRegion = document.getElementById("surface-status");
   const requestedSurface = new URLSearchParams(location.search).get("surface");
-  const validSurfaces = new Set(["nav", "status", "control", "sidebar", "popover", "overlay"]);
+  const validSurfaces = new Set(["drag", "nav", "status", "control", "sidebar", "popover", "overlay"]);
   const surface = validSurfaces.has(requestedSurface) ? requestedSurface : "nav";
   const bridge = globalThis.aetherUI;
 
@@ -67,7 +67,7 @@
   let lastPointerAt = Date.now();
   let autoHidden = false;
   let commandBusy = false;
-  const CHROME_SURFACES = new Set(["nav", "status", "control"]);
+  const CHROME_SURFACES = new Set(["drag", "nav", "status", "control"]);
   let activityChannel = null;
   if (CHROME_SURFACES.has(surface) && typeof BroadcastChannel === "function") {
     try {
@@ -139,6 +139,10 @@
       style: { "--favicon-color": color || domainColor(value) },
       "aria-hidden": "true",
     });
+  }
+
+  function renderDragSurface() {
+    return el("div", { className: "window-drag-surface", "aria-hidden": "true" });
   }
 
   function getActiveTab() {
@@ -1071,7 +1075,8 @@
   function render() {
     applyPreferences(state.preferences);
     let content = null;
-    if (surface === "nav") content = renderNavigation();
+    if (surface === "drag") content = renderDragSurface();
+    else if (surface === "nav") content = renderNavigation();
     else if (surface === "status") content = renderStatus();
     else if (surface === "control") content = renderControl();
     else if (surface === "sidebar") content = renderSidebar();

@@ -1,6 +1,6 @@
 {
   "name": "aether-browser",
-  "version": "0.2.0-alpha.1",
+  "version": "0.2.0-alpha.2",
   "private": true,
   "description": "A privacy-first floating-chrome desktop browser alpha",
   "main": "src/main/index.js",
@@ -8,7 +8,7 @@
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ToxicCrzay270/CodexWorkspace.git",
+    "url": "git+https://github.com/ToxicCrzay270/Aether.git",
     "directory": "Browser"
   },
   "packageManager": "npm@11.12.1",

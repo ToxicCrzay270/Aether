@@ -4,7 +4,7 @@ Aether ist ein **Privacy-first Desktop-Browser-Alpha** mit der schwebenden Glass
 
 > Alpha bedeutet hier bewusst: Aether ist benutzbar und die zentralen Schutzgrenzen sind implementiert, aber er ersetzt noch keinen über Jahre gehärteten Firefox-, Chromium- oder Tor-Browser.
 
-Aktuelle Version: **0.2.0-alpha.1**
+Aktuelle Version: **0.2.0-alpha.2**
 
 ## Enthalten
 
