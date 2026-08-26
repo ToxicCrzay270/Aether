@@ -7,6 +7,9 @@ const {
 } = require('./extension-catalog');
 
 const EXTENSION_ID_PATTERN = /^[a-p]{32}$/;
+const BLOCKED_STARTUP_PATHS = Object.freeze({
+  privacybadger: new Set(['/skin/firstRun.html'])
+});
 
 function safeFailureDetail(error) {
   const message = String(error?.message || '');
@@ -128,6 +131,22 @@ class ExtensionManager {
     }
     if (parsed.protocol !== 'chrome-extension:' || parsed.username || parsed.password || parsed.port) return false;
     return [...this.loaded.values()].some(({ extension }) => parsed.hostname === extension.id);
+  }
+
+  isBlockedStartupUrl(rawUrl) {
+    let parsed;
+    try {
+      parsed = new URL(String(rawUrl));
+    } catch {
+      return false;
+    }
+    if (parsed.protocol !== 'chrome-extension:' || parsed.username || parsed.password || parsed.port) return false;
+    for (const [key, { extension }] of this.loaded) {
+      if (parsed.hostname === extension.id) {
+        return BLOCKED_STARTUP_PATHS[key]?.has(parsed.pathname) || false;
+      }
+    }
+    return false;
   }
 
   managementUrl(key) {

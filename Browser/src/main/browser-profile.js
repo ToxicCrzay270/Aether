@@ -81,6 +81,10 @@ class BrowserProfile {
     return this.extensions.isAllowedExtensionUrl(url);
   }
 
+  isBlockedExtensionStartupUrl(url) {
+    return this.extensions.isBlockedStartupUrl(url);
+  }
+
   async openManagementPage(key, owner) {
     const target = this.extensions.managementUrl(key);
     if (!target || !owner || owner.privateMode) throw new Error('That extension is not available in this window');

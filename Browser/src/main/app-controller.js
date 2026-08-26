@@ -4,7 +4,7 @@ const { ipcMain } = require('electron');
 const { AetherWindow } = require('./aether-window');
 const { BrowserProfile } = require('./browser-profile');
 
-const UI_SURFACES = new Set(['nav', 'status', 'control', 'sidebar', 'popover', 'overlay']);
+const UI_SURFACES = new Set(['drag', 'nav', 'status', 'control', 'sidebar', 'popover', 'overlay']);
 const SETTINGS_SECTIONS = new Set(['general', 'appearance', 'tabs', 'privacy', 'search', 'downloads', 'extensions', 'shortcuts', 'advanced', 'about']);
 
 function parseMainFrameUrl(event) {
@@ -70,7 +70,8 @@ class AppController {
     }
 
     const requestedUrl = typeof details.url === 'string' ? details.url.slice(0, 4096) : '';
-    if (requestedUrl && this.normalProfile.isAllowedExtensionUrl(requestedUrl)) {
+    if (requestedUrl && this.normalProfile.isAllowedExtensionUrl(requestedUrl)
+      && !this.normalProfile.isBlockedExtensionStartupUrl(requestedUrl)) {
       const tab = await owner.tabManager.createTrustedExtensionTab(requestedUrl, {
         activate: details.active !== false
       });

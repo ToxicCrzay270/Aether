@@ -54,6 +54,13 @@ test('AdGuard automatic setup keeps filtering but never opens vendor onboarding'
   assert.equal(background.includes('await CommonFilterApi.initDefaultFilters(true);'), true);
 });
 
+test('Privacy Badger automatic setup never opens its first-run page', () => {
+  const background = fs.readFileSync(path.join(bundledRoot, 'privacybadger', 'js', 'background.js'), 'utf8');
+  assert.equal(background.includes('showIntroPage: false,'), true);
+  assert.equal(background.includes('settings.setItem("showIntroPage", false);'), true);
+  assert.equal(background.includes('settings.setItem("seenComic", true);'), true);
+});
+
 test('a changed file fails the complete bundle integrity check', () => {
   const definition = { ...EXTENSION_DEFINITIONS[2], bundleSha256: '0'.repeat(64) };
   assert.throws(

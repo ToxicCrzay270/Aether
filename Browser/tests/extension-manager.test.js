@@ -58,6 +58,9 @@ test('loads each verified bundle once and exposes only known management URLs', a
   ]);
   assert.equal(manager.managementUrl('adguard'), `chrome-extension://${extensionIds.adguard}/pages/options.html`);
   assert.equal(manager.managementUrl('darkreader'), `chrome-extension://${extensionIds.darkreader}/ui/options/index.html`);
+  assert.equal(manager.isBlockedStartupUrl(`chrome-extension://${extensionIds.privacybadger}/skin/firstRun.html`), true);
+  assert.equal(manager.isBlockedStartupUrl(`chrome-extension://${extensionIds.privacybadger}/skin/options.html`), false);
+  assert.equal(manager.isBlockedStartupUrl(`chrome-extension://${extensionIds.adguard}/skin/firstRun.html`), false);
   assert.equal(manager.managementUrl('../adguard'), null);
   assert.equal(manager.isAllowedExtensionUrl('chrome-extension://evil/options.html'), false);
   assert.equal(manager.isAllowedExtensionUrl(`https://${extensionIds.adguard}/pages/options.html`), false);

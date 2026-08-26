@@ -23,7 +23,7 @@ const EXTENSION_DEFINITIONS = Object.freeze([
     version: '2026.8.7',
     manifestName: '__MSG_name__',
     manifestSha256: '9694fbbb97e7e3266940e7b3d109335ca6d951afc927608e8b41ae65c41ac368',
-    bundleSha256: '9a891dec9bea1a91577f1e4e9c83218d08a1ad09dee67a80cc812ecbf97ed5fb',
+    bundleSha256: 'c130be1f959cfa5686ec0026ef4132d954c9b8b9ef68b05daa6ecf7b48ce3352',
     managementPath: 'skin/options.html',
     description: 'Learns to stop invisible third-party tracking and sends privacy signals.'
   }),

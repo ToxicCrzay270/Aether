@@ -805,7 +805,7 @@ Badger.prototype = {
     showCounter: true,
     showDisabledSitesTip: true,
     showExpandedTrackingSection: false,
-    showIntroPage: true,
+    showIntroPage: false,
     showNonTrackingDomains: false,
     widgetReplacementExceptions: [],
     widgetSiteAllowlist: {},
@@ -827,6 +827,11 @@ Badger.prototype = {
         settings.setItem(key, value);
       }
     }
+
+    // Aether exposes Privacy Badger through its own extension UI and never opens
+    // bundled-extension onboarding during browser startup.
+    settings.setItem("showIntroPage", false);
+    settings.setItem("seenComic", true);
 
     let version = chrome.runtime.getManifest().version,
       privateStore = self.getPrivateSettings(),

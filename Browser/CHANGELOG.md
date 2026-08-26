@@ -13,6 +13,8 @@ Vorabversionen.
 - Die freie Fläche im oberen Browser-Chrome ist jetzt durchgehend ziehbar, sodass sich das
   rahmenlose Fenster auch außerhalb der kleinen UI-Inseln zuverlässig verschieben lässt.
 - Der Electron-Smoke-Test validiert die Größe und die CSS-Region der neuen Drag-Ebene.
+- Privacy Badgers First-Run-Seite wird beim Browserstart auch für bestehende Profile nicht mehr
+  automatisch geöffnet.
 
 ## [0.2.0-alpha.1] - 2026-08-26
 
