@@ -18,7 +18,7 @@
   const surfaceRoot = document.getElementById("surface-root");
   const statusRegion = document.getElementById("surface-status");
   const requestedSurface = new URLSearchParams(location.search).get("surface");
-  const validSurfaces = new Set(["drag", "nav", "status", "control", "sidebar", "popover", "overlay"]);
+  const validSurfaces = new Set(["nav", "status", "control", "sidebar", "popover", "overlay"]);
   const surface = validSurfaces.has(requestedSurface) ? requestedSurface : "nav";
   const bridge = globalThis.aetherUI;
 
@@ -67,7 +67,7 @@
   let lastPointerAt = Date.now();
   let autoHidden = false;
   let commandBusy = false;
-  const CHROME_SURFACES = new Set(["drag", "nav", "status", "control"]);
+  const CHROME_SURFACES = new Set(["nav", "status", "control"]);
   let activityChannel = null;
   if (CHROME_SURFACES.has(surface) && typeof BroadcastChannel === "function") {
     try {
@@ -139,10 +139,6 @@
       style: { "--favicon-color": color || domainColor(value) },
       "aria-hidden": "true",
     });
-  }
-
-  function renderDragSurface() {
-    return el("div", { className: "window-drag-surface", "aria-hidden": "true" });
   }
 
   function getActiveTab() {
@@ -305,6 +301,9 @@
 
     const controlIsland = el("section", { className: "island control-island", "aria-label": "Browser controls" }, controls);
     const windowIsland = el("section", { className: "island window-actions", "aria-label": "Window controls" }, [
+      el("span", { className: "window-drag-handle", title: "Drag window", "aria-hidden": "true" }, [
+        el("span", { className: "window-drag-grip" }),
+      ]),
       iconButton("minimize", "Minimize", () => sendCommand("window-action", { action: "minimize" }), "window-button"),
       iconButton(state.fullscreen || state.maximized ? "restore" : "maximize", state.fullscreen || state.maximized ? "Restore" : "Maximize", () => sendCommand("window-action", { action: state.fullscreen ? "restore" : "maximize" }), "window-button"),
       iconButton("close", "Close window", () => sendCommand("window-action", { action: "close" }), "window-button close-window"),
@@ -1075,8 +1074,7 @@
   function render() {
     applyPreferences(state.preferences);
     let content = null;
-    if (surface === "drag") content = renderDragSurface();
-    else if (surface === "nav") content = renderNavigation();
+    if (surface === "nav") content = renderNavigation();
     else if (surface === "status") content = renderStatus();
     else if (surface === "control") content = renderControl();
     else if (surface === "sidebar") content = renderSidebar();

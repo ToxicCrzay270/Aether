@@ -26,22 +26,6 @@ body[data-surface] {
   pointer-events: auto;
 }
 
-body[data-surface="drag"] #surface-root,
-body[data-surface="nav"] #surface-root,
-body[data-surface="status"] #surface-root,
-body[data-surface="control"] #surface-root {
-  app-region: drag;
-  -webkit-app-region: drag;
-}
-
-.window-drag-surface {
-  position: fixed;
-  inset: 0;
-  cursor: grab;
-  app-region: drag;
-  -webkit-app-region: drag;
-}
-
 #surface-root[aria-busy="true"]::after {
   content: "";
   position: fixed;
@@ -109,6 +93,30 @@ body[data-surface="control"] #surface-root {
 .island input {
   app-region: no-drag;
   -webkit-app-region: no-drag;
+}
+
+.window-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 34px;
+  flex: 0 0 18px;
+  cursor: grab;
+  app-region: drag;
+  -webkit-app-region: drag;
+}
+
+.window-drag-handle:active {
+  cursor: grabbing;
+}
+
+.window-drag-grip {
+  width: 8px;
+  height: 14px;
+  opacity: 0.4;
+  background-image: radial-gradient(circle, currentColor 1.2px, transparent 1.4px);
+  background-size: 4px 4px;
 }
 
 .nav-actions,

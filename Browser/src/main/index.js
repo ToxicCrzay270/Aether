@@ -67,28 +67,34 @@ if (!hasSingleInstanceLock) {
         || extensions.some((extension) => extension.status !== 'active')) {
         throw new Error(`Bundled extensions failed smoke validation: ${JSON.stringify(extensions)}`);
       }
-      const dragSurface = initialWindow.surfaces.get('drag');
-      const dragBounds = dragSurface?.getBounds();
       const dragRegions = {};
-      for (const surfaceName of ['drag', 'nav', 'status', 'control']) {
+      const interactiveRegions = {};
+      for (const surfaceName of ['nav', 'status', 'control']) {
         const surface = initialWindow.surfaces.get(surfaceName);
-        dragRegions[surfaceName] = await surface?.webContents.executeJavaScript(`(() => {
-          const target = document.getElementById('surface-root');
-          if (!target) return '';
-          const style = getComputedStyle(target);
-          return style.getPropertyValue('app-region') || style.getPropertyValue('-webkit-app-region');
+        const regions = await surface?.webContents.executeJavaScript(`(() => {
+          const draggable = document.querySelector('.island');
+          const buttons = [...document.querySelectorAll('button')];
+          const handle = document.querySelector('.window-drag-handle');
+          const region = (target) => {
+            if (!target) return '';
+            const style = getComputedStyle(target);
+            return style.getPropertyValue('app-region') || style.getPropertyValue('-webkit-app-region');
+          };
+          return { draggable: region(draggable), buttons: buttons.map(region), handle: region(handle) };
         })()`);
+        dragRegions[surfaceName] = regions?.draggable || '';
+        interactiveRegions[surfaceName] = regions?.buttons || [];
+        if (surfaceName === 'control') dragRegions.handle = regions?.handle || '';
       }
-      const windowSize = initialWindow.getWindowSize();
-      if (!dragSurface || Object.values(dragRegions).some((region) => region.trim() !== 'drag')
-        || dragBounds.x !== 0 || dragBounds.y !== 0
-        || dragBounds.width !== windowSize.width || dragBounds.height < 32) {
-        throw new Error(`Window drag surfaces failed smoke validation: ${JSON.stringify({ dragBounds, dragRegions, windowSize })}`);
+      if (initialWindow.surfaces.has('drag')
+        || Object.values(dragRegions).some((region) => region.trim() !== 'drag')
+        || Object.values(interactiveRegions).flat().some((region) => region.trim() !== 'no-drag')) {
+        throw new Error(`Window chrome regions failed smoke validation: ${JSON.stringify({ dragRegions, interactiveRegions })}`);
       }
       writeSmokeResult({
         status: 'ready',
         extensions: extensions.map((extension) => extension.key),
-        dragSurface: { bounds: dragBounds, regions: dragRegions }
+        chromeRegions: { drag: dragRegions, interactive: interactiveRegions }
       });
       console.log(`AETHER_SMOKE_READY extensions=${extensions.map((extension) => extension.key).join(',')} drag=ready`);
       setTimeout(() => app.quit(), 100);
