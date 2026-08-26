@@ -1,0 +1,197 @@
+:root {
+  color-scheme: dark;
+  --browser-background: #08110f;
+  --page-background: #0a1513;
+  --browser-panel: rgba(5, 18, 16, 0.88);
+  --browser-panel-hover: rgba(160, 255, 230, 0.1);
+  --browser-overlay: rgba(5, 18, 16, 0.94);
+  --browser-scrim: rgba(3, 9, 8, 0.52);
+  --browser-border: rgba(160, 255, 230, 0.1);
+  --selected-row: rgba(160, 255, 230, 0.09);
+  --accent-primary: #8fe5d2;
+  --accent-secondary: #b8f1e5;
+  --accent-ink: #0a1513;
+  --text-primary: #e8f1ef;
+  --text-secondary: #94a5a1;
+  --text-muted: rgba(232, 241, 239, 0.48);
+  --slider-track: rgba(160, 255, 230, 0.12);
+  --radius-small: 11px;
+  --radius-medium: 16px;
+  --radius-large: 22px;
+  --blur-small: 14px;
+  --blur-medium: 20px;
+  --blur-large: 30px;
+  --shadow-panel: 0 18px 40px -22px rgba(0, 0, 0, 0.85);
+  --ease-aether: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-fast: 140ms;
+  --motion-panel: 200ms;
+  --ui-scale: 1;
+  font-family: "Segoe UI Variable", "Geist", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-synthesis: none;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --browser-background: #dfe4e3;
+  --page-background: #f2f4f3;
+  --browser-panel: rgba(255, 255, 255, 0.88);
+  --browser-panel-hover: rgba(20, 40, 36, 0.06);
+  --browser-overlay: rgba(252, 253, 253, 0.95);
+  --browser-scrim: rgba(140, 152, 150, 0.42);
+  --browser-border: rgba(20, 40, 36, 0.12);
+  --selected-row: rgba(20, 40, 36, 0.075);
+  --accent-ink: #0a1513;
+  --text-primary: #16211f;
+  --text-secondary: #5c6b68;
+  --text-muted: rgba(20, 40, 36, 0.55);
+  --slider-track: rgba(20, 40, 36, 0.14);
+  --shadow-panel: 0 18px 40px -22px rgba(36, 53, 49, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text-primary);
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+button,
+[role="button"],
+[role="tab"],
+[role="option"],
+[role="menuitem"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--accent-ink);
+  background: var(--accent-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-secondary) 35%, transparent);
+  background-clip: padding-box;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.mono {
+  font-family: "Cascadia Mono", "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.glass-panel {
+  border: 1px solid var(--browser-border);
+  border-radius: var(--radius-large);
+  background: var(--browser-panel);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(var(--blur-medium)) saturate(1.4);
+}
+
+.icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 4px 8px;
+  border: 1px solid var(--browser-border);
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font: 11px/1 "Cascadia Mono", "Geist Mono", ui-monospace, monospace;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.section-caption {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-panel {
+    background: color-mix(in srgb, var(--browser-panel) 96%, var(--browser-background));
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --browser-border: currentColor;
+    --selected-row: Highlight;
+  }
+
+  .glass-panel {
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

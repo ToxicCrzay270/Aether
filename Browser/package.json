@@ -1,0 +1,88 @@
+{
+  "name": "aether-browser",
+  "version": "0.2.0-alpha.1",
+  "private": true,
+  "description": "A privacy-first floating-chrome desktop browser alpha",
+  "main": "src/main/index.js",
+  "author": "Aether contributors",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ToxicCrzay270/CodexWorkspace.git",
+    "directory": "Browser"
+  },
+  "packageManager": "npm@11.12.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "test:electron": "node scripts/electron-smoke.js",
+    "check": "node --check scripts/electron-smoke.js && node --check scripts/write-checksums.js && node --check src/main/index.js && node --check src/main/app-controller.js && node --check src/main/aether-window.js && node --check src/main/browser-profile.js && node --check src/main/extension-catalog.js && node --check src/main/extension-manager.js && node --check src/main/tab-manager.js && node --check src/main/privacy.js && node --check src/main/url.js && node --check src/main/state-store.js && node --check src/preload/surface.js && node --check src/preload/internal.js && node --check src/renderer/common.js && node --check src/renderer/newtab.js && node --check src/renderer/settings.js && node --check src/renderer/surface.js",
+    "validate": "npm run check && npm test",
+    "pack": "electron-builder --dir --win --x64",
+    "checksums": "node scripts/write-checksums.js",
+    "build": "npm run validate && electron-builder --win nsis portable --x64 && npm run checksums"
+  },
+  "devDependencies": {
+    "electron": "43.4.0",
+    "electron-builder": "26.15.3"
+  },
+  "dependencies": {
+    "electron-chrome-extensions": "4.9.0",
+    "tldts": "7.4.10"
+  },
+  "build": {
+    "appId": "com.aether.browser",
+    "productName": "Aether Browser",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE",
+      "PRIVACY.md",
+      "SECURITY.md",
+      "THIRD_PARTY_NOTICES.md",
+      "!resources/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/extensions",
+        "to": "extensions"
+      }
+    ],
+    "win": {
+      "executableName": "Aether Browser",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Aether-Browser-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aether Browser"
+    },
+    "portable": {
+      "artifactName": "Aether-Browser-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}

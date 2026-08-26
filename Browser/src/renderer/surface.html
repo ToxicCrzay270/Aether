@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+    <title>Aether browser controls</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="surface.css">
+  </head>
+  <body>
+    <main id="surface-root" aria-busy="true"></main>
+    <div id="surface-status" class="sr-only" role="status" aria-live="polite"></div>
+    <script src="shared/fuzzy.js"></script>
+    <script src="common.js"></script>
+    <script src="surface.js"></script>
+  </body>
+</html>

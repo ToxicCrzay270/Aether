@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+coverage/
+.cache/
+*.log
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
