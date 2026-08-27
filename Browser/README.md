@@ -4,7 +4,7 @@ Aether ist ein **Privacy-first Desktop-Browser-Alpha** mit der schwebenden Glass
 
 > Alpha bedeutet hier bewusst: Aether ist benutzbar und die zentralen Schutzgrenzen sind implementiert, aber er ersetzt noch keinen über Jahre gehärteten Firefox-, Chromium- oder Tor-Browser.
 
-Aktuelle Version: **0.2.0-alpha.2**
+Aktuelle Version: **0.2.0-alpha.3**
 
 ## Enthalten
 
@@ -72,7 +72,7 @@ npm run pack
 
 Aether folgt [Semantic Versioning](https://semver.org/lang/de/):
 
-- `0.2.0-alpha.2` für den nächsten kompatiblen Alpha-Fix
+- `0.2.0-alpha.3` für einen kompatiblen Alpha-Fix
 - `0.3.0-alpha.1` für den nächsten größeren Alpha-Funktionsstand
 - `0.2.0` erst, wenn dieser Funktionsstand ohne Alpha-Kennzeichnung freigegeben wird
 - `1.0.0` erst, wenn Schnittstellen und Sicherheitsversprechen als stabil gelten

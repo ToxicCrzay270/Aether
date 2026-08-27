@@ -18,8 +18,8 @@
   const surfaceRoot = document.getElementById("surface-root");
   const statusRegion = document.getElementById("surface-status");
   const requestedSurface = new URLSearchParams(location.search).get("surface");
-  const validSurfaces = new Set(["nav", "status", "control", "sidebar", "popover", "overlay"]);
-  const surface = validSurfaces.has(requestedSurface) ? requestedSurface : "nav";
+  const validSurfaces = new Set(["chrome", "sidebar", "popover", "overlay"]);
+  const surface = validSurfaces.has(requestedSurface) ? requestedSurface : "chrome";
   const bridge = globalThis.aetherUI;
 
   const DEFAULT_STATE = Object.freeze({
@@ -67,7 +67,7 @@
   let lastPointerAt = Date.now();
   let autoHidden = false;
   let commandBusy = false;
-  const CHROME_SURFACES = new Set(["nav", "status", "control"]);
+  const CHROME_SURFACES = new Set(["chrome"]);
   let activityChannel = null;
   if (CHROME_SURFACES.has(surface) && typeof BroadcastChannel === "function") {
     try {
@@ -310,6 +310,14 @@
     ]);
 
     return el("div", { className: "chrome-cluster control-cluster" }, [controlIsland, windowIsland]);
+  }
+
+  function renderChrome() {
+    return el("div", { className: "chrome-surface", "aria-label": "Browser chrome" }, [
+      renderNavigation(),
+      renderStatus(),
+      renderControl(),
+    ]);
   }
 
   const SIDE_PANELS = Object.freeze([
@@ -1058,8 +1066,9 @@
   }
 
   function syncAutoHideClass() {
-    const cluster = surfaceRoot.querySelector(".chrome-cluster");
-    if (cluster) cluster.classList.toggle("is-auto-hidden", autoHidden);
+    for (const cluster of surfaceRoot.querySelectorAll(".chrome-cluster")) {
+      cluster.classList.toggle("is-auto-hidden", autoHidden);
+    }
   }
 
   function recordPointerActivity(share) {
@@ -1074,9 +1083,7 @@
   function render() {
     applyPreferences(state.preferences);
     let content = null;
-    if (surface === "nav") content = renderNavigation();
-    else if (surface === "status") content = renderStatus();
-    else if (surface === "control") content = renderControl();
+    if (surface === "chrome") content = renderChrome();
     else if (surface === "sidebar") content = renderSidebar();
     else if (surface === "popover") content = renderPopover();
     else if (surface === "overlay") content = renderOverlay();
@@ -1086,7 +1093,7 @@
     surfaceRoot.setAttribute("aria-busy", String(commandBusy));
     syncAutoHideClass();
 
-    if (surface === "status") updateClock();
+    if (surface === "chrome") updateClock();
     if (surface === "popover" && content && focusPopoverOnRender) {
       focusPopoverOnRender = false;
       requestAnimationFrame(() => {
@@ -1243,7 +1250,7 @@
     }
   }, 400);
 
-  if (surface === "status") setInterval(updateClock, 1000);
+  if (surface === "chrome") setInterval(updateClock, 1000);
 
   async function initialize() {
     try {

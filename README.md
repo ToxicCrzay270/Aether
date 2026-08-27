@@ -7,7 +7,7 @@ Aether ist ein experimenteller Electron-Browser, der echte Webseiten in getrennt
 > [!IMPORTANT]
 > Aether befindet sich im Alpha-Stadium. Die zentralen Schutzgrenzen sind implementiert, aber Aether ersetzt noch keinen über Jahre gehärteten Firefox-, Chromium- oder Tor-Browser.
 
-Aktuelle Version: **0.2.0-alpha.2**
+Aktuelle Version: **0.2.0-alpha.3**
 
 ## Highlights
 

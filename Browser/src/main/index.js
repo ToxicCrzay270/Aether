@@ -67,34 +67,82 @@ if (!hasSingleInstanceLock) {
         || extensions.some((extension) => extension.status !== 'active')) {
         throw new Error(`Bundled extensions failed smoke validation: ${JSON.stringify(extensions)}`);
       }
-      const dragRegions = {};
-      const interactiveRegions = {};
-      for (const surfaceName of ['nav', 'status', 'control']) {
-        const surface = initialWindow.surfaces.get(surfaceName);
-        const regions = await surface?.webContents.executeJavaScript(`(() => {
-          const draggable = document.querySelector('.island');
-          const buttons = [...document.querySelectorAll('button')];
-          const handle = document.querySelector('.window-drag-handle');
-          const region = (target) => {
-            if (!target) return '';
-            const style = getComputedStyle(target);
-            return style.getPropertyValue('app-region') || style.getPropertyValue('-webkit-app-region');
-          };
-          return { draggable: region(draggable), buttons: buttons.map(region), handle: region(handle) };
-        })()`);
-        dragRegions[surfaceName] = regions?.draggable || '';
-        interactiveRegions[surfaceName] = regions?.buttons || [];
-        if (surfaceName === 'control') dragRegions.handle = regions?.handle || '';
+      const chromeSurface = initialWindow.surfaces.get('chrome');
+      const chromeState = await chromeSurface?.webContents.executeJavaScript('globalThis.aetherUI.getState()');
+      const chromeRegions = await chromeSurface?.webContents.executeJavaScript(`(() => {
+        const region = (target) => {
+          if (!target) return '';
+          const style = getComputedStyle(target);
+          return style.getPropertyValue('app-region') || style.getPropertyValue('-webkit-app-region');
+        };
+        const dragSurface = document.querySelector('.chrome-surface');
+        const islands = [...document.querySelectorAll('.island')];
+        const buttons = [...document.querySelectorAll('button:not(:disabled)')];
+        const clickable = buttons.map((button) => {
+          const bounds = button.getBoundingClientRect();
+          const target = document.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+          return Boolean(target && target.closest('button') === button);
+        });
+        return {
+          surface: region(dragSurface),
+          islands: islands.map(region),
+          buttons: buttons.map(region),
+          clickable,
+          clusters: document.querySelectorAll('.chrome-cluster').length,
+        };
+      })()`);
+      const sidebarButtonBounds = await chromeSurface?.webContents.executeJavaScript(`(() => {
+        const button = [...document.querySelectorAll('button:not(:disabled)')]
+          .find((candidate) => candidate.getAttribute('aria-label') === 'Show sidebar');
+        if (!button) return null;
+        const bounds = button.getBoundingClientRect();
+        return {
+          x: Math.round(bounds.left + bounds.width / 2),
+          y: Math.round(bounds.top + bounds.height / 2),
+        };
+      })()`);
+      if (sidebarButtonBounds) {
+        chromeSurface.webContents.focus();
+        chromeSurface.webContents.sendInputEvent({
+          type: 'mouseDown',
+          x: sidebarButtonBounds.x,
+          y: sidebarButtonBounds.y,
+          button: 'left',
+          clickCount: 1
+        });
+        chromeSurface.webContents.sendInputEvent({
+          type: 'mouseUp',
+          x: sidebarButtonBounds.x,
+          y: sidebarButtonBounds.y,
+          button: 'left',
+          clickCount: 1
+        });
+        await new Promise((resolve) => setTimeout(resolve, 150));
       }
-      if (initialWindow.surfaces.has('drag')
-        || Object.values(dragRegions).some((region) => region.trim() !== 'drag')
-        || Object.values(interactiveRegions).flat().some((region) => region.trim() !== 'no-drag')) {
-        throw new Error(`Window chrome regions failed smoke validation: ${JSON.stringify({ dragRegions, interactiveRegions })}`);
+      const chromeBounds = chromeSurface?.getBounds();
+      const hasLegacyChrome = ['drag', 'nav', 'status', 'control']
+        .some((surfaceName) => initialWindow.surfaces.has(surfaceName));
+      if (!chromeSurface
+        || hasLegacyChrome
+        || !chromeState?.activeWorkspaceId
+        || !sidebarButtonBounds
+        || initialWindow.sidebar !== true
+        || chromeBounds?.x !== 0
+        || chromeBounds?.y !== 0
+        || chromeBounds?.height !== 84
+        || chromeRegions?.surface.trim() !== 'drag'
+        || chromeRegions?.clusters !== 3
+        || chromeRegions?.islands.some((region) => region.trim() !== 'drag')
+        || chromeRegions?.buttons.some((region) => region.trim() !== 'no-drag')
+        || chromeRegions?.clickable.some((value) => !value)) {
+        throw new Error(`Window chrome regions failed smoke validation: ${JSON.stringify({ chromeBounds, chromeRegions, hasLegacyChrome })}`);
       }
       writeSmokeResult({
         status: 'ready',
         extensions: extensions.map((extension) => extension.key),
-        chromeRegions: { drag: dragRegions, interactive: interactiveRegions }
+        chromeRegions,
+        chromeIpcRoundTrip: true,
+        chromeNativeClick: true
       });
       console.log(`AETHER_SMOKE_READY extensions=${extensions.map((extension) => extension.key).join(',')} drag=ready`);
       setTimeout(() => app.quit(), 100);

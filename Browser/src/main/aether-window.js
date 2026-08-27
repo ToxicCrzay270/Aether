@@ -7,7 +7,7 @@ const { configurePrivacySession } = require('./privacy');
 const { installAetherProtocol } = require('./protocol');
 const { TabManager } = require('./tab-manager');
 
-const SURFACE_NAMES = Object.freeze(['nav', 'status', 'control', 'sidebar', 'popover', 'overlay']);
+const SURFACE_NAMES = Object.freeze(['chrome', 'sidebar', 'popover', 'overlay']);
 const OVERLAYS = new Set(['spotlight', 'palette', 'tabs']);
 const POPOVERS = new Set(['privacy', 'downloads', 'audio', 'extensions', 'menu']);
 const SIDE_PANELS = new Set(['Tabs', 'Bookmarks', 'History', 'Downloads', 'Notes', 'Reading']);
@@ -16,12 +16,6 @@ const LAYOUT = Object.freeze({
   chromeTop: 10,
   chromeSurfaceHeight: 68,
   contentGap: 6,
-  navigationMinimumWidth: 470,
-  navigationMaximumWidth: 650,
-  controlCompactWidth: 400,
-  controlWidth: 430,
-  statusWidth: 310,
-  islandSafetyGap: 18,
   sidebarWidth: 360,
   sidebarGap: 12,
   popoverWidth: 384
@@ -124,7 +118,7 @@ class AetherWindow {
   async initialise(options = {}) {
     await this.tabManager.initialise();
     await Promise.all(SURFACE_NAMES.map((name) => this.createSurface(name)));
-    for (const name of ['nav', 'status', 'control']) this.setSurfaceAttached(name, true);
+    this.setSurfaceAttached('chrome', true);
     const isSmokeTest = process.env.AETHER_SMOKE_TEST === '1';
     this.layout();
     if (!isSmokeTest) {
@@ -290,45 +284,16 @@ class AetherWindow {
       height: contentHeight
     });
 
-    const controlWidth = frameWidth < 1100 ? LAYOUT.controlCompactWidth : LAYOUT.controlWidth;
-    const statusX = Math.round((width - LAYOUT.statusWidth) / 2);
-    const leftOfStatus = statusX - LAYOUT.islandSafetyGap - frameX;
-    const rightOfStatus = frameRight - (statusX + LAYOUT.statusWidth) - LAYOUT.islandSafetyGap;
-    const showStatus = showChrome
-      && leftOfStatus >= LAYOUT.navigationMinimumWidth
-      && rightOfStatus >= controlWidth;
-    const navigationCapacity = showStatus
-      ? leftOfStatus
-      : frameWidth - controlWidth - LAYOUT.islandSafetyGap;
-    const navWidth = Math.max(
-      LAYOUT.navigationMinimumWidth,
-      Math.min(LAYOUT.navigationMaximumWidth, navigationCapacity)
-    );
-
-    this.setSurfaceAttached('nav', showChrome);
-    this.setSurfaceAttached('control', showChrome);
-    this.setSurfaceAttached('status', showStatus);
+    this.setSurfaceAttached('chrome', showChrome);
     this.setSurfaceAttached('sidebar', showChrome && this.sidebar);
     this.setSurfaceAttached('popover', showChrome && Boolean(this.popover));
     this.setSurfaceAttached('overlay', showChrome && Boolean(this.overlay));
 
-    this.surfaces.get('nav')?.setBounds({
+    this.surfaces.get('chrome')?.setBounds({
       x: frameX,
-      y: LAYOUT.chromeTop,
-      width: navWidth,
-      height: LAYOUT.chromeSurfaceHeight
-    });
-    this.surfaces.get('control')?.setBounds({
-      x: Math.max(frameX, frameRight - controlWidth),
-      y: LAYOUT.chromeTop,
-      width: controlWidth,
-      height: LAYOUT.chromeSurfaceHeight
-    });
-    this.surfaces.get('status')?.setBounds({
-      x: statusX,
-      y: LAYOUT.chromeTop,
-      width: LAYOUT.statusWidth,
-      height: LAYOUT.chromeSurfaceHeight
+      y: 0,
+      width: frameWidth,
+      height: contentY
     });
     this.surfaces.get('sidebar')?.setBounds({
       x: frameX,

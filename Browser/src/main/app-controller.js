@@ -4,7 +4,7 @@ const { ipcMain } = require('electron');
 const { AetherWindow } = require('./aether-window');
 const { BrowserProfile } = require('./browser-profile');
 
-const UI_SURFACES = new Set(['nav', 'status', 'control', 'sidebar', 'popover', 'overlay']);
+const UI_SURFACES = new Set(['chrome', 'sidebar', 'popover', 'overlay']);
 const SETTINGS_SECTIONS = new Set(['general', 'appearance', 'tabs', 'privacy', 'search', 'downloads', 'extensions', 'shortcuts', 'advanced', 'about']);
 
 function parseMainFrameUrl(event) {
