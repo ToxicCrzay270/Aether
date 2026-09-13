@@ -1,0 +1,13 @@
+{
+  "lastAgent": "agent-local-2a786a98-e488-40d8-be21-4174506312b6",
+  "sessionsByServer": {
+    "local:C:\\Users\\Toxic\\.letta\\lc-local-backend": {
+      "agentId": "agent-local-2a786a98-e488-40d8-be21-4174506312b6",
+      "conversationId": "local-conv-7"
+    }
+  },
+  "lastSession": {
+    "agentId": "agent-local-2a786a98-e488-40d8-be21-4174506312b6",
+    "conversationId": "local-conv-7"
+  }
+}
